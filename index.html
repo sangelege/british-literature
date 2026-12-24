@@ -141,7 +141,26 @@ h1{font-size:clamp(21px,5.25vw,31px);margin:10px 0 6px;letter-spacing:.2px;text-
 .btm{margin:18px 17px 0;padding:14px 0}.answers{gap:10px}.footStats{margin-top:13px;padding:13px 0}.stat b{font-size:21px}
 .pad,dialog{padding:19px}footer{gap:6px;flex-wrap:wrap}.card{border-radius:14px}.explain,.notice{padding:14px}.soft{font-size:13px}
 }
-@media(max-width:420px){nav button svg{display:none}.smalltools button{font-size:12px}.crumb{font-size:14px}.intro{padding:19px 4%}.hero img{width:61%;object-position:62% center}.gift{font-size:14px}.mob .hideS{display:none}.btm button{font-size:13px}}</style>
+@media(max-width:420px){nav button svg{display:none}.smalltools button{font-size:12px}.crumb{font-size:14px}.intro{padding:19px 4%}.hero img{width:61%;object-position:62% center}.gift{font-size:14px}.mob .hideS{display:none}.btm button{font-size:13px}}
+.hero img{object-position:65% 9%}
+.crumb span{white-space:nowrap}
+.soft{flex-shrink:0}
+.opt span{overflow-wrap:anywhere}
+.smalltools{flex-shrink:0}
+@media(min-width:781px){
+ .hero img{width:59%;object-fit:fill}
+ .hero:after{background:linear-gradient(99deg,#fcf1df 1%,#fbedd9 40%,#ffebcfe8 44%,#fce6c24d 52%,transparent 62%)}
+}
+@media(max-width:780px){
+ .crumb span{font-size:13px;font-weight:bold}
+ .hero:after{background:linear-gradient(92deg,#fcf0dd 4%,#feecd4 37%,#fee7cbeb 55%,#fee7cb99 65%,transparent 79%)}
+ .hero img{width:61%;object-position:55% center}
+ .smalltools button{gap:3px}
+ .body small{font-size:12px}
+ .crumb{gap:7px}
+ .btnrow{flex-wrap:wrap}
+}
+@media(max-width:360px){.smalltools button svg{display:none}.head{padding-inline:12px}.smalltools{gap:5px}.crumb span{display:none}}</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -213,7 +232,7 @@ function render(scroll=false){
  save();chrome();if(scroll)moveTop()
  if(s.mode==='score'){results();return}
  let q=question(),id=q.id,essay=q.k==='简答题',r=exam()?null:grade(),v=r?.v||s.draft[id]||[],done=!!r,star=s.star[id],last=s.idx===s.list.length-1
- let heading=s.mode==='ch'?'<span>LECTURE '+pad(s.c)+'</span><i></i>'+course[s.c-1]:labels[s.mode]
+ let heading=s.mode==='ch'?'<span><span class="desk">LECTURE </span>'+pad(s.c)+'</span><i></i>'+course[s.c-1]:labels[s.mode]
  let controls=exam()?'<b id="timer"></b>':button('catalog',ic('list',16)+'目录','mob')+button('random',ic('shuffle',16)+'随机练习','desk')
  let html='<div class="card"><div class="head"><div class="between"><div class="crumb">'+heading+'</div><div class="smalltools">'+controls+button('map',ic('grid',16)+'答题卡')+'</div></div><div class="row progress"><div class="line"><div style="width:'+((s.idx+1)/s.list.length*100)+'%"></div></div><div class="count"><b>'+pad(s.idx+1)+'</b> / '+pad(s.list.length)+'</div></div></div>'
  html+='<div class="body"><div class="between"><div class="row"><span class="tag">'+q.k+'</span><small>'+(s.mode==='ch'?eng[q.c-1]:'第 '+pad(q.c)+' 讲')+'</small></div>'+button('star',ic('star',18,star)+(star?'已收藏':'收藏'),'soft '+(star?'marked':''))+'</div>'
@@ -229,7 +248,7 @@ function render(scroll=false){
  }
  let primary=exam()&&last?'交卷':last?(s.mode==='ch'&&s.c<14?'下一讲':review()?'查看成绩':'完成练习'):'下一题'
  let actions=done?(essay&&!review()&&r.pending?button('good','已掌握','primary')+button('weak','再复习','thin'):button('next',primary+ic('arr'),'primary')+(review()?button('report','成绩单','thin'):button('redo',ic('retry',16)+'重做','thin'))):exam()?button('next',primary+ic('arr'),'primary')+button('finish','提前交卷','thin'):essay?button('reveal','对照参考答案','primary'):button('submit','提交答案'+ic('arr'),'primary')+button('reveal',ic('eye',17)+'查看答案','plain')
- html+='<div class="btnrow">'+actions+'</div></div><div class="btm">'+button('prev',ic('prev',16)+'上一题','',s.idx===0)+(exam()?'<small>交卷后统一判分</small>':button('modes',ic('book',16)+'切换练习','soft'))+button('next',(last?primary:'下一题')+ic('next',16))+'</div></div>'
+ html+='<div class="btnrow">'+actions+'</div></div><div class="btm">'+button('prev',ic('prev',16)+'上一题','',s.idx===0)+(exam()?'<small>交卷后统一判分</small>':button('modes',ic('book',16)+'切换练习','soft'))+((done&&!r.pending)||exam()?'<span></span>':button('next',(last?primary:'下一题')+ic('next',16)))+'</div></div>'
  app.innerHTML=html+(exam()||review()?'':summary())
  if(exam())tick()
 }
